@@ -1,0 +1,260 @@
+
+:root {
+    --primary-color: #6c5ce7;
+    --secondary-color: #00cec9;
+    --bg-color: #f0f3f7;
+    --text-color: #2d3436;
+    --accent-color: #ff7675;
+    --gradient-header: linear-gradient(135deg, #6c5ce7, #a29bfe, #00cec9);
+    --gradient-btn: linear-gradient(45deg, #ff7675, #fab1a0);
+    --crystal-glow: rgba(162, 155, 254, 0.7);
+    --crystal-sparkle: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* --- HEADER & GV INFO --- */
+header {
+    background: var(--gradient-header);
+    color: white;
+    padding: 60px 0 40px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header h1 { 
+    margin: 0; 
+    font-size: 2.2rem; 
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2); 
+    padding: 0 20px; 
+}
+
+.subtitle { 
+    font-style: italic; 
+    opacity: 0.9; 
+    margin-top: 10px; 
+}
+
+.gv-info {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* --- SECTIONS & CARDS --- */
+h2 {
+    color: var(--primary-color);
+    border-left: 5px solid var(--accent-color);
+    padding-left: 15px;
+    margin-top: 40px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.img-card {
+    width: 280px;
+    height: auto;
+    float: left;
+    margin: 0 20px 10px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- STEPS --- */
+.steps { 
+    display: flex; 
+    gap: 20px; 
+    flex-wrap: wrap; 
+    margin-top: 20px; 
+}
+
+.step {
+    flex: 1; 
+    min-width: 280px; 
+    background: #fff; 
+    padding: 20px;
+    border-radius: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.3s; 
+    border-top: 5px solid var(--secondary-color);
+}
+
+.step:hover { 
+    transform: translateY(-5px); 
+}
+
+.step:nth-child(1) { border-top-color: var(--accent-color); }
+.step:nth-child(2) { border-top-color: #fdcb6e; }
+
+.instruction-text {
+    text-align: center; 
+    color: var(--primary-color); 
+    font-size: 13px; 
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* --- HÌNH ẢNH GRID & STACK --- */
+.image-stack-fixed { 
+    width: 100%; 
+    text-align: center; 
+}
+
+.img-base { 
+    max-width: 100%; 
+    height: auto; 
+    border-radius: 15px; 
+}
+
+.img-small { 
+    max-width: 80%; 
+    height: auto; 
+    border-radius: 10px; 
+    border: 4px solid white; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2); 
+}
+
+.crystal-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px; 
+    margin-top: 30px;
+}
+
+.crystal-item img {
+    width: 100%; 
+    height: 200px; 
+    object-fit: cover;
+    border-radius: 10px; 
+    transition: 0.3s;
+}
+
+.crystal-item img:hover { 
+    transform: scale(1.05); 
+}
+
+/* --- BUTTONS --- */
+.centered-section { 
+    text-align: center; 
+    margin: 50px 0; 
+}
+
+.btn-group { 
+    display: flex; 
+    justify-content: center; 
+    gap: 15px; 
+    flex-wrap: wrap; 
+}
+
+.btn {
+    padding: 12px 35px; 
+    border-radius: 30px; 
+    color: white !important;
+    font-weight: bold; 
+    text-decoration: none; 
+    transition: 0.3s;
+    background: var(--gradient-btn); 
+    box-shadow: 0 4px 15px rgba(255, 118, 117, 0.4);
+    border: none;
+}
+
+.btn-school { 
+    background: linear-gradient(45deg, #0984e3, #74b9ff); 
+    box-shadow: 0 4px 15px rgba(9, 132, 227, 0.4); 
+}
+
+.btn:hover { 
+    transform: translateY(-3px) scale(1.05); 
+}
+
+/* --- CRYSTAL RAIN --- */
+.crystal-rain { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%; 
+    pointer-events: none; 
+    z-index: 100; 
+}
+
+.confetti {
+    position: absolute; 
+    width: 10px; 
+    height: 10px; 
+    top: -10%;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    animation: fall linear infinite;
+}
+
+.confetti:nth-child(odd) { background: var(--secondary-color); }
+.confetti:nth-child(even) { background: var(--accent-color); }
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+.confetti:nth-child(1) { left: 10%; animation-duration: 7s; }
+.confetti:nth-child(2) { left: 25%; animation-duration: 9s; animation-delay: 2s; }
+.confetti:nth-child(3) { left: 40%; animation-duration: 6s; }
+.confetti:nth-child(4) { left: 55%; animation-duration: 8s; }
+.confetti:nth-child(5) { left: 70%; animation-duration: 10s; }
+
+/* --- FOOTER --- */
+footer { 
+    background: var(--primary-color); 
+    color: white; 
+    text-align: center; 
+    padding: 20px 0; 
+    margin-top: 50px; 
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .img-card { 
+        float: none; 
+        width: 100%; 
+        margin: 0 0 20px 0; 
+    }
+    header h1 { font-size: 1.5rem; }
+    .gv-info { 
+        position: static; 
+        display: inline-block; 
+        margin-bottom: 10px; 
+    }
+}
+
+
+@keyframes glow {
+    from { opacity: 0.3; transform: scale(1); }
+    to { opacity: 0.8; transform: scale(1.2); }
+}
+#crystal3d {
+    touch-action: none;
+}
